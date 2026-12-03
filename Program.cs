@@ -35,7 +35,7 @@ class Program
                     }
                     Console.WriteLine($"Du angav {temperatur} grader");
                     // Läs in vindhastigheten
-                    Console.Write("Ange vindhastigheten i km/h: ");
+                    Console.Write("Ange vindhastigheten (i km/h eller m/s): ");
                     string vindinput = Console.ReadLine();
                     bool giltigt = double.TryParse(vindinput, out double vindhastighet);
                     if (!giltigt)
@@ -57,6 +57,7 @@ class Program
                     // DEBUG: Jag satte en breakpoint vid WCT-beräkningen.
                     // Med Step Over kontrollerade jag att wct blev cirka -17,86 
                     // när temperaturen var -10 och vindhastigheten 20 km/h.
+                    //Debuggern hjälpte mig att kontrollera att variablerna hade rätt värden före WCT-beräkningen.
                     double wct = 13.12 + 0.6215 * temperatur
                                  - 11.37 * Math.Pow(vindhastighet, 0.16)
                                  + 0.3965 * temperatur * Math.Pow(vindhastighet, 0.16);
